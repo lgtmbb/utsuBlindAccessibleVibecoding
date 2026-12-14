@@ -590,6 +590,16 @@ public class UtsuController implements Localizable {
                 }
 
                 @Override
+
+                public void announce(String text) {
+
+                    announcer().announce(text);
+
+                }
+
+
+                @Override
+
                 public void openVoicebank(File location) {
                     Tab newTab = createEditor(EditorType.VOICEBANK);
                     if (newTab == null) {
@@ -833,6 +843,20 @@ public class UtsuController implements Localizable {
         }
     }
 
+    private com.utsusynth.utsu.common.Announcer announcer;
+
+    private com.utsusynth.utsu.common.Announcer announcer() {
+        if (announcer == null) {
+            if (tabs.getParent() instanceof javafx.scene.layout.Pane) {
+                announcer = new com.utsusynth.utsu.common.Announcer(
+                        (javafx.scene.layout.Pane) tabs.getParent());
+            } else {
+                return new com.utsusynth.utsu.common.Announcer(new javafx.scene.layout.Pane());
+            }
+        }
+        return announcer;
+    }
+
     private void closeTab(Tab tab) {
         // Close a tab through code instead of user action.
         tab.getOnClosed().handle(null);
@@ -1037,6 +1061,13 @@ public class UtsuController implements Localizable {
     void changeSongVoicebank(ActionEvent event) {
         if (!tabs.getTabs().isEmpty()) {
             editors.get(tabs.getSelectionModel().getSelectedItem().getId()).changeSongVoicebank();
+        }
+    }
+
+    @FXML
+    void editPitchBend(ActionEvent event) {
+        if (!tabs.getTabs().isEmpty()) {
+            editors.get(tabs.getSelectionModel().getSelectedItem().getId()).editPitchBend();
         }
     }
 

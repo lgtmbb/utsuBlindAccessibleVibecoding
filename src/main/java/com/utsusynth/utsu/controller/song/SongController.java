@@ -554,27 +554,36 @@ public class SongController implements EditorController, Localizable {
                 songEditor.focusOnNote(positionMs);
             }
             return true;
+        } else if (new KeyCodeCombination(KeyCode.B, ALT_DOWN).match(keyEvent)) {
+            editPitchBend();
+            return true;
         } else if (new KeyCodeCombination(KeyCode.UP).match(keyEvent)) {
             songEditor.movePitchOfFocusedNote(1);
+            announceFocusedNote();
             return true;
         } else if (new KeyCodeCombination(KeyCode.DOWN).match(keyEvent)) {
             songEditor.movePitchOfFocusedNote(-1);
+            announceFocusedNote();
             return true;
         } else if (new KeyCodeCombination(KeyCode.RIGHT, SHORTCUT_DOWN, KeyCombination.SHIFT_DOWN)
                 .match(keyEvent)) {
             songEditor.moveTimeOfFocusedNote(songEditor.getQuant());
+            announceFocusedNote();
             return true;
         } else if (new KeyCodeCombination(KeyCode.LEFT, SHORTCUT_DOWN, KeyCombination.SHIFT_DOWN)
                 .match(keyEvent)) {
             songEditor.moveTimeOfFocusedNote(-songEditor.getQuant());
+            announceFocusedNote();
             return true;
         } else if (new KeyCodeCombination(KeyCode.RIGHT, KeyCombination.SHIFT_DOWN)
                 .match(keyEvent)) {
             songEditor.resizeDurationOfFocusedNote(songEditor.getQuant());
+            announceFocusedNote();
             return true;
         } else if (new KeyCodeCombination(KeyCode.LEFT, KeyCombination.SHIFT_DOWN)
                 .match(keyEvent)) {
             songEditor.resizeDurationOfFocusedNote(-songEditor.getQuant());
+            announceFocusedNote();
             return true;
         } else {
             // No need to override default key behavior.
@@ -1210,6 +1219,31 @@ public class SongController implements EditorController, Localizable {
     public void openNoteProperties() {
         if (!songEditor.getSelectedTrack().equals(RegionBounds.INVALID)) {
             openNotePropertiesEditor(songEditor.getSelectedTrack());
+        }
+    }
+
+    private void announceFocusedNote() {
+        songEditor.describeFocusedNote().ifPresent(callback::announce);
+    }
+
+    @Override
+    public void editPitchBend() {
+        java.util.Optional<com.utsusynth.utsu.common.data.PitchbendData> data =
+                songEditor.getFocusedPitchbendData();
+        javafx.stage.Window owner =
+                anchorCenter.getScene() != null ? anchorCenter.getScene().getWindow() : null;
+        if (!data.isPresent()) {
+            com.utsusynth.utsu.common.AccessibleDialogs.showMessage(owner, "Edit Pitch Bend",
+                    "No note is focused. Press Tab to focus a note first.");
+            return;
+        }
+        java.util.Optional<com.utsusynth.utsu.common.data.PitchbendData> result =
+                com.utsusynth.utsu.common.PitchBendDialog.show(
+                        owner, songEditor.describeFocusedNote().orElse("the focused note"),
+                        data.get());
+        if (result.isPresent() && songEditor.setFocusedPitchbendData(result.get())) {
+            callback.announce("Pitch bend updated, " + result.get().getPBW().size()
+                    + " segments.");
         }
     }
 

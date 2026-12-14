@@ -115,6 +115,9 @@ public interface EditorController {
     /** Song only. Opens the voicebank the song currently uses (keyboard route for the icon menu). */
     void openSongVoicebank();
 
+    /** Song only. Opens the pitch bend editor for the focused note. */
+    void editPitchBend();
+
     /** Song only. Lets the user pick a different voicebank for the song. */
     void changeSongVoicebank();
 

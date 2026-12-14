@@ -408,6 +408,50 @@ public class SongEditor {
         }
     }
 
+    public Optional<String> describeFocusedNote() {
+        Optional<Integer> focusPosition = getFocusNote();
+        if (focusPosition.isPresent() && noteMap.hasNote(focusPosition.get())) {
+            return Optional.of(noteMap.getNote(focusPosition.get()).getSpokenDescription());
+        }
+        return Optional.empty();
+    }
+
+    public Optional<PitchbendData> getFocusedPitchbendData() {
+        Optional<Integer> focusPosition = getFocusNote();
+        if (focusPosition.isPresent() && noteMap.hasNote(focusPosition.get())) {
+            try {
+                return Optional.of(noteMap.getPitchbend(focusPosition.get()).getData());
+            } catch (RuntimeException e) {
+                return Optional.empty();
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** Applies a pitch bend to the focused note, with undo/redo, like dragging a bend point. */
+    public boolean setFocusedPitchbendData(PitchbendData newData) {
+        Optional<Integer> focusPosition = getFocusNote();
+        if (!focusPosition.isPresent() || !noteMap.hasNote(focusPosition.get())) {
+            return false;
+        }
+        final int positionMs = focusPosition.get();
+        PitchbendData oldData = noteMap.getPitchbend(positionMs).getData();
+        Optional<int[]> vibrato = noteMap.getPitchbend(positionMs).getVibrato();
+        Runnable redoAction = () -> {
+            modifyBackend(newData.withVibrato(vibrato));
+            refreshNotes(positionMs, positionMs);
+        };
+        Runnable undoAction = () -> {
+            modifyBackend(oldData.withVibrato(vibrato));
+            refreshNotes(positionMs, positionMs);
+        };
+        model.recordAction(redoAction, undoAction);
+        NoteUpdateData update = modifyBackend(newData.withVibrato(vibrato));
+        noteMap.getNote(positionMs).setBackupData(update);
+        refreshNotes(positionMs, positionMs);
+        return true;
+    }
+
     public boolean createNoteAt(int startMs, int startRow) {
         if (noteMap.hasNote(startMs)) {
             return false; // Something is already there; do nothing rather than risk an overlap.

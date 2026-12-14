@@ -89,6 +89,7 @@
               <items>
                 <MenuItem fx:id="insertNoteAfterFocusItem" mnemonicParsing="false" onAction="#insertNoteAfterFocus" text="Insert Note After Focus (Ctrl+F2)" />
                 <MenuItem fx:id="createNoteAtPositionItem" mnemonicParsing="false" onAction="#createNoteAtPosition" text="Create Note at Position... (Alt+N)" />
+                <MenuItem mnemonicParsing="false" onAction="#editPitchBend" text="Edit Pitch Bend... (Alt+B)" />
               </items>
             </Menu>
             <Menu fx:id="voicebankMenu" mnemonicParsing="false" text="Voicebank">

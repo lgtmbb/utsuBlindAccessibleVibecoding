@@ -32,4 +32,7 @@ public interface EditorCallback {
      * Fetches the value of any global checkbox menu item.
      */
     BooleanProperty getCheckboxValue(CheckboxType checkboxType);
+
+    /** Speaks a short message to a screen-reader user (focus moves to a hidden label). */
+    default void announce(String text) {}
 }

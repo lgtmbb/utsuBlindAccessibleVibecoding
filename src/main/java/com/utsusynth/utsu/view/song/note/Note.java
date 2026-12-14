@@ -150,6 +150,16 @@ public class Note implements TrackItem, Comparable<Note> {
      * notifies assistive technology (e.g. NVDA) that it changed, for every currently rendered
      * instance of this note. Accessibility-only; does not affect the visual note.
      */
+    /** Full spoken description: pitch, lyric, start and length (used for edit announcements). */
+    public String getSpokenDescription() {
+        String pitchName = PitchUtils.rowNumToPitch(getRow());
+        String lyricText = lyric.getLyric();
+        String description = (lyricText == null || lyricText.isEmpty())
+                ? pitchName : pitchName + ", " + lyricText;
+        return description + ", start " + getAbsPositionMs() + " ms, length "
+                + getDurationMs() + " ms";
+    }
+
     private void updateAccessibleText() {
         String pitchName = PitchUtils.rowNumToPitch(getRow());
         String lyricText = lyric.getLyric();

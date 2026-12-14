@@ -119,7 +119,7 @@ public class UtsuApp extends Application {
         primaryStage.addEventFilter(KeyEvent.KEY_PRESSED, keyEvent -> {
             if (!(keyEvent.getTarget() instanceof TextInputControl)
                     || new KeyCodeCombination(KeyCode.TAB).match(keyEvent)) {
-                if (controller.onKeyPressed(keyEvent)) {
+                if (!isNativeKeyOwner(keyEvent) && controller.onKeyPressed(keyEvent)) {
                     keyEvent.consume();
                 }
             }
@@ -138,6 +138,32 @@ public class UtsuApp extends Application {
                 windowEvent.consume();
             }
         });
+    }
+
+    /**
+     * True when the key belongs to a native control rather than to the editor: the menu bar (all
+     * keys -- Alt focuses it, and the arrow keys must open and traverse its menus; the editor's
+     * global handling used to swallow them), and choice/combo boxes, sliders, spinners and the
+     * tab header (arrow/space/enter, unless Ctrl is held).
+     */
+    private static boolean isNativeKeyOwner(KeyEvent keyEvent) {
+        if (!(keyEvent.getTarget() instanceof javafx.scene.Node)) {
+            return false;
+        }
+        boolean ctrl = keyEvent.isShortcutDown();
+        javafx.scene.Node target = (javafx.scene.Node) keyEvent.getTarget();
+        for (javafx.scene.Node n = target; n != null; n = n.getParent()) {
+            if (n instanceof javafx.scene.control.MenuBar) {
+                return true;
+            }
+            if (!ctrl && (n instanceof javafx.scene.control.ComboBoxBase
+                    || n instanceof javafx.scene.control.ChoiceBox
+                    || n instanceof javafx.scene.control.Slider
+                    || n instanceof javafx.scene.control.Spinner)) {
+                return true;
+            }
+        }
+        return !ctrl && target instanceof javafx.scene.control.TabPane;
     }
 
     public static void main(String[] args) {
