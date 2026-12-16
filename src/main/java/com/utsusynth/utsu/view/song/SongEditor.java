@@ -436,18 +436,9 @@ public class SongEditor {
         }
         final int positionMs = focusPosition.get();
         PitchbendData oldData = noteMap.getPitchbend(positionMs).getData();
-        Optional<int[]> vibrato = noteMap.getPitchbend(positionMs).getVibrato();
-        Runnable redoAction = () -> {
-            modifyBackend(newData.withVibrato(vibrato));
-            refreshNotes(positionMs, positionMs);
-        };
-        Runnable undoAction = () -> {
-            modifyBackend(oldData.withVibrato(vibrato));
-            refreshNotes(positionMs, positionMs);
-        };
-        model.recordAction(redoAction, undoAction);
-        NoteUpdateData update = modifyBackend(newData.withVibrato(vibrato));
-        noteMap.getNote(positionMs).setBackupData(update);
+        // Same path a dragged bend point takes: updates the song and records undo/redo.
+        getPitchbendCallback(positionMs).modifySongPitchbend(oldData, newData);
+        // Unlike a drag, nothing has redrawn the bend yet.
         refreshNotes(positionMs, positionMs);
         return true;
     }
