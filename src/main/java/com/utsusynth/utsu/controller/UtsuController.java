@@ -1065,6 +1065,26 @@ public class UtsuController implements Localizable {
     }
 
     @FXML
+    void editNote(ActionEvent event) {
+        if (!tabs.getTabs().isEmpty()) {
+            editors.get(tabs.getSelectionModel().getSelectedItem().getId()).editNote();
+        }
+    }
+
+    @FXML
+    void showDebugLogInfo(ActionEvent event) {
+        AccessibleDialogs.showMessage(
+                tabs.getScene() != null ? tabs.getScene().getWindow() : null,
+                "Debug Log",
+                "Utsu2 writes a plain-text diagnostic log to:\n"
+                        + com.utsusynth.utsu.common.DebugLog.getLogPath()
+                        + "\n\nIt records start-up, unexpected errors, and -- if the program "
+                        + "ever stops responding for several seconds -- every thread's stack and "
+                        + "the last key presses. After a freeze, close the program and keep "
+                        + "this file.");
+    }
+
+    @FXML
     void editPitchBend(ActionEvent event) {
         if (!tabs.getTabs().isEmpty()) {
             editors.get(tabs.getSelectionModel().getSelectedItem().getId()).editPitchBend();

@@ -89,6 +89,7 @@
               <items>
                 <MenuItem fx:id="insertNoteAfterFocusItem" mnemonicParsing="false" onAction="#insertNoteAfterFocus" text="Insert Note After Focus (Ctrl+F2)" />
                 <MenuItem fx:id="createNoteAtPositionItem" mnemonicParsing="false" onAction="#createNoteAtPosition" text="Create Note at Position... (Alt+N)" />
+                <MenuItem mnemonicParsing="false" onAction="#editNote" text="Edit Note... (F4)" />
                 <MenuItem mnemonicParsing="false" onAction="#editPitchBend" text="Edit Pitch Bend... (Alt+B)" />
               </items>
             </Menu>
@@ -102,6 +103,7 @@
             <Menu fx:id="currentVersionMenu" mnemonicParsing="false" text="Current Version">
               <items>
                 <MenuItem fx:id="currentVersionInfoItem" mnemonicParsing="false" onAction="#showCurrentVersionInfo" text="About This Build" />
+                <MenuItem mnemonicParsing="false" onAction="#showDebugLogInfo" text="Debug Log Location" />
               </items>
             </Menu>
             <Menu fx:id="toolsMenu" mnemonicParsing="false" text="Tools">

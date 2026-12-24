@@ -33,7 +33,7 @@
                   <Insets left="10.0" top="30.0" />
                </padding>
             </HBox>
-            <ImageView fx:id="voicebankImage" accessibleText="Song voicebank portrait. Use the Voicebank menu to open or change the voicebank." focusTraversable="true" fitHeight="70.0" fitWidth="70.0" layoutX="25.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="voicebankImage" accessibleText="Song voicebank portrait. Use the Voicebank menu to open or change the voicebank." fitHeight="70.0" fitWidth="70.0" layoutX="25.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true" />
          </children>
          <BorderPane.margin>
             <Insets />

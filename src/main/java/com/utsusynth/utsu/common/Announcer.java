@@ -17,7 +17,9 @@ public final class Announcer {
     public Announcer(Pane host) {
         for (int i = 0; i < labels.length; i++) {
             Label label = new Label();
-            label.setFocusTraversable(true);
+            // requestFocus() works without focusTraversable; staying out of the Tab order keeps
+            // these hidden labels from ever being a Tab stop.
+            label.setFocusTraversable(false);
             label.setManaged(false);
             label.setOpacity(0);
             label.setMouseTransparent(true);

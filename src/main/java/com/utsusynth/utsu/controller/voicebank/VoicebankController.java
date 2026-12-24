@@ -486,6 +486,11 @@ public class VoicebankController implements EditorController, Localizable {
     }
 
     @Override
+    public void editNote() {
+        // Not applicable to voicebank tabs.
+    }
+
+    @Override
     public void editPitchBend() {
         // Not applicable to voicebank tabs.
     }

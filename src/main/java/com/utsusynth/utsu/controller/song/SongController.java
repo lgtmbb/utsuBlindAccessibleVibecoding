@@ -554,15 +554,19 @@ public class SongController implements EditorController, Localizable {
                 songEditor.focusOnNote(positionMs);
             }
             return true;
+        } else if (new KeyCodeCombination(KeyCode.F4).match(keyEvent)) {
+            editNote();
+            return true;
         } else if (new KeyCodeCombination(KeyCode.B, ALT_DOWN).match(keyEvent)) {
             editPitchBend();
             return true;
         } else if (new KeyCodeCombination(KeyCode.UP).match(keyEvent)) {
-            songEditor.movePitchOfFocusedNote(1);
+            // Row 0 is the TOP of the piano roll (highest pitch), so Up means a smaller row.
+            songEditor.movePitchOfFocusedNote(-1);
             announceFocusedNote();
             return true;
         } else if (new KeyCodeCombination(KeyCode.DOWN).match(keyEvent)) {
-            songEditor.movePitchOfFocusedNote(-1);
+            songEditor.movePitchOfFocusedNote(1);
             announceFocusedNote();
             return true;
         } else if (new KeyCodeCombination(KeyCode.RIGHT, SHORTCUT_DOWN, KeyCombination.SHIFT_DOWN)
@@ -575,12 +579,12 @@ public class SongController implements EditorController, Localizable {
             songEditor.moveTimeOfFocusedNote(-songEditor.getQuant());
             announceFocusedNote();
             return true;
-        } else if (new KeyCodeCombination(KeyCode.RIGHT, KeyCombination.SHIFT_DOWN)
+        } else if (new KeyCodeCombination(KeyCode.RIGHT, SHORTCUT_DOWN)
                 .match(keyEvent)) {
             songEditor.resizeDurationOfFocusedNote(songEditor.getQuant());
             announceFocusedNote();
             return true;
-        } else if (new KeyCodeCombination(KeyCode.LEFT, KeyCombination.SHIFT_DOWN)
+        } else if (new KeyCodeCombination(KeyCode.LEFT, SHORTCUT_DOWN)
                 .match(keyEvent)) {
             songEditor.resizeDurationOfFocusedNote(-songEditor.getQuant());
             announceFocusedNote();
@@ -1219,6 +1223,28 @@ public class SongController implements EditorController, Localizable {
     public void openNoteProperties() {
         if (!songEditor.getSelectedTrack().equals(RegionBounds.INVALID)) {
             openNotePropertiesEditor(songEditor.getSelectedTrack());
+        }
+    }
+
+    @Override
+    public void editNote() {
+        java.util.Optional<int[]> geometry = songEditor.getFocusedNoteGeometry();
+        javafx.stage.Window owner =
+                anchorCenter.getScene() != null ? anchorCenter.getScene().getWindow() : null;
+        if (!geometry.isPresent()) {
+            com.utsusynth.utsu.common.AccessibleDialogs.showMessage(owner, "Edit Note",
+                    "No note is focused. Press Tab to focus a note first.");
+            return;
+        }
+        int[] g = geometry.get();
+        java.util.Optional<com.utsusynth.utsu.common.NoteEditDialog.Result> result =
+                com.utsusynth.utsu.common.NoteEditDialog.show(owner,
+                        songEditor.describeFocusedNote().orElse("the focused note"),
+                        PitchUtils.rowNumToPitch(g[0]), g[1], g[2], songEditor.getQuant());
+        if (result.isPresent()) {
+            songEditor.editFocusedNote(
+                    result.get().pitch, result.get().startMs, result.get().lengthMs);
+            announceFocusedNote();
         }
     }
 

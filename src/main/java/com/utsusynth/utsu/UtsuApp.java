@@ -109,6 +109,7 @@ public class UtsuApp extends Application {
         // Set the stage.
         primaryStage.setScene(scene);
         String buildNumber = System.getProperty("utsu2.buildNumber", "");
+        com.utsusynth.utsu.common.DebugLog.init(buildNumber);
         primaryStage.setTitle(
                 buildNumber.isEmpty() ? "Utsu2" : "Utsu2 (build " + buildNumber + ")");
         primaryStage.show();
@@ -119,7 +120,9 @@ public class UtsuApp extends Application {
         primaryStage.addEventFilter(KeyEvent.KEY_PRESSED, keyEvent -> {
             if (!(keyEvent.getTarget() instanceof TextInputControl)
                     || new KeyCodeCombination(KeyCode.TAB).match(keyEvent)) {
-                if (!isNativeKeyOwner(keyEvent) && controller.onKeyPressed(keyEvent)) {
+                com.utsusynth.utsu.common.DebugLog.keyEvent(keyEvent);
+            if (!isNativeKeyOwner(keyEvent, primaryStage.getScene())
+                    && controller.onKeyPressed(keyEvent)) {
                     keyEvent.consume();
                 }
             }
@@ -146,7 +149,38 @@ public class UtsuApp extends Application {
      * global handling used to swallow them), and choice/combo boxes, sliders, spinners and the
      * tab header (arrow/space/enter, unless Ctrl is held).
      */
-    private static boolean isNativeKeyOwner(KeyEvent keyEvent) {
+    private static boolean isMenuBarActive(javafx.scene.Parent root) {
+        for (javafx.scene.Node bar : root.lookupAll(".menu-bar")) {
+            if (bar instanceof javafx.scene.control.MenuBar
+                    && anyMenuActive((javafx.scene.Parent) bar)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** A menu button is hovered (keyboard menu mode) or showing its popup. */
+    private static boolean anyMenuActive(javafx.scene.Parent parent) {
+        for (javafx.scene.Node child : parent.getChildrenUnmodifiable()) {
+            if (child instanceof javafx.scene.control.MenuButton
+                    && (child.isHover() || ((javafx.scene.control.MenuButton) child).isShowing())) {
+                return true;
+            }
+            if (child instanceof javafx.scene.Parent
+                    && anyMenuActive((javafx.scene.Parent) child)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean isNativeKeyOwner(KeyEvent keyEvent, javafx.scene.Scene scene) {
+        // Pressing Alt/F10 starts the menu bar's keyboard mode WITHOUT moving the scene's focus
+        // owner (JavaFX's MenuBarSkin handles the arrow keys in a scene-level filter), so the
+        // event target is not inside the menu bar even though the menu bar owns the keys.
+        if (scene != null && scene.getRoot() != null && isMenuBarActive(scene.getRoot())) {
+            return true;
+        }
         if (!(keyEvent.getTarget() instanceof javafx.scene.Node)) {
             return false;
         }

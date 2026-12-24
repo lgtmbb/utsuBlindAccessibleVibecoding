@@ -118,6 +118,9 @@ public interface EditorController {
     /** Song only. Opens the pitch bend editor for the focused note. */
     void editPitchBend();
 
+    /** Song only. Opens a form for the focused note's pitch, start and length. */
+    void editNote();
+
     /** Song only. Lets the user pick a different voicebank for the song. */
     void changeSongVoicebank();
 

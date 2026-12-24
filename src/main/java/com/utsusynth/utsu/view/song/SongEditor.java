@@ -408,6 +408,36 @@ public class SongEditor {
         }
     }
 
+    /** {row, startMs, lengthMs} of the focused note. */
+    public Optional<int[]> getFocusedNoteGeometry() {
+        Optional<Integer> focusPosition = getFocusNote();
+        if (focusPosition.isPresent() && noteMap.hasNote(focusPosition.get())) {
+            Note note = noteMap.getNote(focusPosition.get());
+            return Optional.of(new int[] {note.getRow(), note.getAbsPositionMs(),
+                    note.getDurationMs()});
+        }
+        return Optional.empty();
+    }
+
+    /** Sets the focused note's pitch, start and length to exact values. */
+    public boolean editFocusedNote(String pitch, int startMs, int lengthMs) {
+        Optional<Integer> focusPosition = getFocusNote();
+        if (!focusPosition.isPresent() || !noteMap.hasNote(focusPosition.get())) {
+            return false;
+        }
+        Note note = noteMap.getNote(focusPosition.get());
+        int rowDelta = PitchUtils.pitchToRowNum(pitch) - note.getRow();
+        int positionDelta = startMs - note.getAbsPositionMs();
+        int lengthDelta = lengthMs - note.getDurationMs();
+        if (rowDelta != 0 || positionDelta != 0) {
+            note.moveNoteByKeyboard(positionDelta, rowDelta);
+        }
+        if (lengthDelta != 0) {
+            note.resizeNoteByKeyboard(lengthDelta);
+        }
+        return true;
+    }
+
     public Optional<String> describeFocusedNote() {
         Optional<Integer> focusPosition = getFocusNote();
         if (focusPosition.isPresent() && noteMap.hasNote(focusPosition.get())) {
