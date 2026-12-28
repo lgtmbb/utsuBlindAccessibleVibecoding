@@ -91,13 +91,22 @@
                 <MenuItem fx:id="createNoteAtPositionItem" mnemonicParsing="false" onAction="#createNoteAtPosition" text="Create Note at Position... (Alt+N)" />
                 <MenuItem mnemonicParsing="false" onAction="#editNote" text="Edit Note... (F4)" />
                 <MenuItem mnemonicParsing="false" onAction="#editPitchBend" text="Edit Pitch Bend... (Alt+B)" />
+                <MenuItem mnemonicParsing="false" onAction="#toggleNoteVibrato" text="Toggle Vibrato (F6)" />
+                <MenuItem mnemonicParsing="false" onAction="#openNoteLyricConfig" text="Open Lyric Config of Note (F7)" />
+                <MenuItem mnemonicParsing="false" onAction="#clearNoteCacheCommand" text="Clear Cache of Note (F8)" />
+                <MenuItem mnemonicParsing="false" onAction="#clearNoteSelectionCommand" text="Clear Selection (Ctrl+Shift+A)" />
               </items>
             </Menu>
             <Menu fx:id="voicebankMenu" mnemonicParsing="false" text="Voicebank">
               <items>
                 <MenuItem fx:id="extractVoicebankZipItem" mnemonicParsing="false" onAction="#extractVoicebankZip" text="Extract a Voicebank .zip File..." />
-                <MenuItem mnemonicParsing="false" onAction="#openSongVoicebank" text="Open Song&apos;s Voicebank" />
-                <MenuItem mnemonicParsing="false" onAction="#changeSongVoicebank" text="Change Song&apos;s Voicebank..." />
+                <MenuItem mnemonicParsing="false" onAction="#openSongVoicebank" text="Open Song&apos;s Voicebank (Alt+V)" />
+                <MenuItem mnemonicParsing="false" onAction="#changeSongVoicebank" text="Change Song&apos;s Voicebank... (Alt+C)" />
+                <MenuItem mnemonicParsing="false" onAction="#voicebankAddAlias" text="Add Alias to Selected Entry (Alt+A)" />
+                <MenuItem mnemonicParsing="false" onAction="#voicebankGenerateFrq" text="Generate .frq File for Selected Entry (Alt+G)" />
+                <MenuItem mnemonicParsing="false" onAction="#voicebankDeleteEntry" text="Delete Selected Entry (Alt+D)" />
+                <MenuItem mnemonicParsing="false" onAction="#voicebankGenerateMissing" text="Generate Missing .frq Files (Alt+M)" />
+                <MenuItem mnemonicParsing="false" onAction="#voicebankReplaceAll" text="Replace All .frq Files (Alt+R)" />
               </items>
             </Menu>
             <Menu fx:id="currentVersionMenu" mnemonicParsing="false" text="Current Version">

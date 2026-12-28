@@ -121,6 +121,21 @@ public interface EditorController {
     /** Song only. Opens a form for the focused note's pitch, start and length. */
     void editNote();
 
+    /** Song only. Toggles vibrato on the focused note (right-click menu equivalent). */
+    void toggleFocusedNoteVibrato();
+
+    /** Song only. Opens the lyric config of the focused note in the voicebank editor. */
+    void openFocusedNoteLyricConfig();
+
+    /** Song only. Clears the render cache of the focused note. */
+    void clearFocusedNoteCache();
+
+    /** Song only. Clears the note selection. */
+    void clearNoteSelection();
+
+    /** Voicebank only. Keys: addAlias, genFrq, delete, genMissing, replaceAll. */
+    void runVoicebankCommand(String command);
+
     /** Song only. Lets the user pick a different voicebank for the song. */
     void changeSongVoicebank();
 

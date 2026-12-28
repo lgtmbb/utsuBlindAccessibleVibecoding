@@ -105,3 +105,30 @@ keyboard layout.
 - This list should be updated whenever a new shortcut is added anywhere in the codebase, and
   re-checked against this same table first.
 
+## Every right-click option has a keyboard route
+
+Alt, or F10, opens the menu bar. Every command below is also a menu item (the shortcut is in its
+label). In the song editor the commands act on the note that has the focus (Tab / Shift+Tab).
+
+| Right-click option | Keyboard / menu |
+| --- | --- |
+| Note: Cut / Copy / Delete | Ctrl+X / Ctrl+C / Ctrl+D (Edit menu) |
+| Note: Vibrato (on/off) | F6 (Note menu: Toggle Vibrato) |
+| Note: Vibrato Editor (the on-screen handles) | Vibrato values: Ctrl+Shift+V, "apply to selection" |
+| Note: Open Lyric Config | F7 (Note menu) |
+| Note: Note Properties | Ctrl+E (Edit menu) |
+| Note: Clear Cache | F8 (Note menu) |
+| Pitch bend control points: add / remove / curve type | Alt+B (Note menu: Edit Pitch Bend) |
+| Song background: Paste / Select All | Ctrl+V / Ctrl+A (Edit menu) |
+| Song background: Clear Selection | Ctrl+Shift+A (Note menu) |
+| Voicebank icon on the song screen: Open / Change voicebank | Alt+V / Alt+C (Voicebank menu) |
+| Voicebank entry list: Add Alias | Alt+A, or Menu key / Shift+F10 on the list |
+| Voicebank entry list: Generate .frq File | Alt+G (same menu) |
+| Voicebank entry list: Delete | Alt+D (same menu) |
+| Frq column header: Generate Missing / Replace all .frq | Alt+M / Alt+R (Voicebank menu) |
+| Voicebank lyric config: Play / with resampler / without modulation | Space / Ctrl+Space / Ctrl+Shift+Space |
+| Theme gear menu in Preferences | a real button: Tab to it, Enter |
+
+Menu-only commands (no shortcut, reached through the menu bar): Clear recent files, the Import
+items, Open Plugin, and the Show Lyrics / Aliases / Pitchbends view toggles.
+

@@ -554,6 +554,25 @@ public class SongController implements EditorController, Localizable {
                 songEditor.focusOnNote(positionMs);
             }
             return true;
+        } else if (new KeyCodeCombination(KeyCode.F6).match(keyEvent)) {
+            toggleFocusedNoteVibrato();
+            return true;
+        } else if (new KeyCodeCombination(KeyCode.F7).match(keyEvent)) {
+            openFocusedNoteLyricConfig();
+            return true;
+        } else if (new KeyCodeCombination(KeyCode.F8).match(keyEvent)) {
+            clearFocusedNoteCache();
+            return true;
+        } else if (new KeyCodeCombination(KeyCode.A, SHORTCUT_DOWN, KeyCombination.SHIFT_DOWN)
+                .match(keyEvent)) {
+            clearNoteSelection();
+            return true;
+        } else if (new KeyCodeCombination(KeyCode.V, ALT_DOWN).match(keyEvent)) {
+            openSongVoicebank();
+            return true;
+        } else if (new KeyCodeCombination(KeyCode.C, ALT_DOWN).match(keyEvent)) {
+            changeSongVoicebank();
+            return true;
         } else if (new KeyCodeCombination(KeyCode.F4).match(keyEvent)) {
             editNote();
             return true;
@@ -1224,6 +1243,39 @@ public class SongController implements EditorController, Localizable {
         if (!songEditor.getSelectedTrack().equals(RegionBounds.INVALID)) {
             openNotePropertiesEditor(songEditor.getSelectedTrack());
         }
+    }
+
+    private static final String NO_NOTE_FOCUSED = "No note is focused. Press Tab to focus a note first.";
+
+    @Override
+    public void toggleFocusedNoteVibrato() {
+        java.util.Optional<Boolean> enabled = songEditor.toggleVibratoOfFocusedNote();
+        callback.announce(enabled.isPresent()
+                ? (enabled.get() ? "Vibrato on." : "Vibrato off.") : NO_NOTE_FOCUSED);
+    }
+
+    @Override
+    public void openFocusedNoteLyricConfig() {
+        if (!songEditor.openLyricConfigOfFocusedNote()) {
+            callback.announce(NO_NOTE_FOCUSED);
+        }
+    }
+
+    @Override
+    public void clearFocusedNoteCache() {
+        callback.announce(songEditor.clearCacheOfFocusedNote()
+                ? "Cache cleared for the focused note." : NO_NOTE_FOCUSED);
+    }
+
+    @Override
+    public void clearNoteSelection() {
+        songEditor.clearSelection();
+        callback.announce("Selection cleared.");
+    }
+
+    @Override
+    public void runVoicebankCommand(String command) {
+        // Not applicable to song tabs.
     }
 
     @Override

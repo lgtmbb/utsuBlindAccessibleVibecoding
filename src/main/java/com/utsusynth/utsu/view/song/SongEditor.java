@@ -438,6 +438,38 @@ public class SongEditor {
         return true;
     }
 
+    public Optional<Boolean> toggleVibratoOfFocusedNote() {
+        Optional<Integer> pos = getFocusNote();
+        if (!pos.isPresent() || !noteMap.hasNote(pos.get())) {
+            return Optional.empty();
+        }
+        boolean enabled = !noteCallback.hasVibrato(pos.get());
+        noteCallback.setHasVibrato(pos.get(), enabled);
+        return Optional.of(enabled);
+    }
+
+    public boolean openLyricConfigOfFocusedNote() {
+        Optional<Integer> pos = getFocusNote();
+        if (!pos.isPresent() || !noteMap.hasNote(pos.get())) {
+            return false;
+        }
+        noteCallback.openLyricConfig(noteMap.getNote(pos.get()));
+        return true;
+    }
+
+    public boolean clearCacheOfFocusedNote() {
+        Optional<Integer> pos = getFocusNote();
+        if (!pos.isPresent() || !noteMap.hasNote(pos.get())) {
+            return false;
+        }
+        noteCallback.clearCache(noteMap.getNote(pos.get()));
+        return true;
+    }
+
+    public void clearSelection() {
+        playbackManager.clearHighlights();
+    }
+
     public Optional<String> describeFocusedNote() {
         Optional<Integer> focusPosition = getFocusNote();
         if (focusPosition.isPresent() && noteMap.hasNote(focusPosition.get())) {

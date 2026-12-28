@@ -1065,6 +1065,69 @@ public class UtsuController implements Localizable {
     }
 
     @FXML
+    void toggleNoteVibrato(ActionEvent event) {
+        if (!tabs.getTabs().isEmpty()) {
+            editors.get(tabs.getSelectionModel().getSelectedItem().getId()).toggleFocusedNoteVibrato();
+        }
+    }
+
+    @FXML
+    void openNoteLyricConfig(ActionEvent event) {
+        if (!tabs.getTabs().isEmpty()) {
+            editors.get(tabs.getSelectionModel().getSelectedItem().getId()).openFocusedNoteLyricConfig();
+        }
+    }
+
+    @FXML
+    void clearNoteCacheCommand(ActionEvent event) {
+        if (!tabs.getTabs().isEmpty()) {
+            editors.get(tabs.getSelectionModel().getSelectedItem().getId()).clearFocusedNoteCache();
+        }
+    }
+
+    @FXML
+    void clearNoteSelectionCommand(ActionEvent event) {
+        if (!tabs.getTabs().isEmpty()) {
+            editors.get(tabs.getSelectionModel().getSelectedItem().getId()).clearNoteSelection();
+        }
+    }
+
+    @FXML
+    void voicebankAddAlias(ActionEvent event) {
+        if (!tabs.getTabs().isEmpty()) {
+            editors.get(tabs.getSelectionModel().getSelectedItem().getId()).runVoicebankCommand("addAlias");
+        }
+    }
+
+    @FXML
+    void voicebankGenerateFrq(ActionEvent event) {
+        if (!tabs.getTabs().isEmpty()) {
+            editors.get(tabs.getSelectionModel().getSelectedItem().getId()).runVoicebankCommand("genFrq");
+        }
+    }
+
+    @FXML
+    void voicebankDeleteEntry(ActionEvent event) {
+        if (!tabs.getTabs().isEmpty()) {
+            editors.get(tabs.getSelectionModel().getSelectedItem().getId()).runVoicebankCommand("delete");
+        }
+    }
+
+    @FXML
+    void voicebankGenerateMissing(ActionEvent event) {
+        if (!tabs.getTabs().isEmpty()) {
+            editors.get(tabs.getSelectionModel().getSelectedItem().getId()).runVoicebankCommand("genMissing");
+        }
+    }
+
+    @FXML
+    void voicebankReplaceAll(ActionEvent event) {
+        if (!tabs.getTabs().isEmpty()) {
+            editors.get(tabs.getSelectionModel().getSelectedItem().getId()).runVoicebankCommand("replaceAll");
+        }
+    }
+
+    @FXML
     void editNote(ActionEvent event) {
         if (!tabs.getTabs().isEmpty()) {
             editors.get(tabs.getSelectionModel().getSelectedItem().getId()).editNote();

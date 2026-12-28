@@ -110,6 +110,22 @@ public class VoicebankEditor implements Localizable {
         scrollPane.setContent(table);
         table.setEditable(true);
 
+        // Moving the selection with the arrow keys used to change only the highlight: the lyric
+        // config was displayed solely from a mouse click on the row.
+        table.getSelectionModel().selectedItemProperty().addListener((obs, oldItem, newItem) -> {
+            if (newItem != null) {
+                model.displayLyric(newItem);
+            }
+        });
+        // Keyboard way to the right-click menu (Menu key / Shift+F10): the event arrives at the
+        // table, not at a row, so the row handlers never saw it.
+        table.setOnContextMenuRequested(event -> {
+            if (event.isKeyboardTrigger()) {
+                showSelectedRowMenu(table);
+                event.consume();
+            }
+        });
+
         // Add a context menu.
         table.setRowFactory(source -> {
             TableRow<LyricConfigData> row = new TableRow<>();
@@ -148,11 +164,16 @@ public class VoicebankEditor implements Localizable {
                 });
             });
             contextMenu.getItems().addAll(addAliasItem, genFrqItem, deleteItem);
+            row.getProperties().put("addAlias", addAliasItem);
+            row.getProperties().put("genFrq", genFrqItem);
+            row.getProperties().put("delete", deleteItem);
+            row.getProperties().put("contextMenu", contextMenu);
             Runnable localizeRowContextMenu = () -> {
                 addAliasItem.setText(localizer.getMessage("voice.addAlias"));
                 genFrqItem.setText(localizer.getMessage("voice.generateFrqFile"));
                 deleteItem.setText(localizer.getMessage("menu.edit.delete"));
             };
+            row.getProperties().put("localize", localizeRowContextMenu);
             row.setOnContextMenuRequested(event -> {
                 // Don't show context menu for empty rows.
                 if (row.getItem() != null) {
@@ -224,6 +245,78 @@ public class VoicebankEditor implements Localizable {
         return lyricCol;
     }
 
+    private TableView<LyricConfigData> currentTable() {
+        if (!tabPane.getTabs().isEmpty()) {
+            Tab tab = tabPane.getSelectionModel().getSelectedItem();
+            return tab == null ? null : tables.get(tab.getText());
+        }
+        return tables.values().stream().findFirst().orElse(null);
+    }
+
+    @SuppressWarnings("unchecked")
+    private TableRow<LyricConfigData> selectedRow(TableView<LyricConfigData> table) {
+        LyricConfigData selected = table.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            return null;
+        }
+        for (javafx.scene.Node node : table.lookupAll(".table-row-cell")) {
+            if (node instanceof TableRow && ((TableRow<?>) node).getItem() == selected) {
+                return (TableRow<LyricConfigData>) node;
+            }
+        }
+        return null;
+    }
+
+    private void showSelectedRowMenu(TableView<LyricConfigData> table) {
+        TableRow<LyricConfigData> row = selectedRow(table);
+        if (row == null) {
+            return;
+        }
+        Object localize = row.getProperties().get("localize");
+        if (localize instanceof Runnable) {
+            ((Runnable) localize).run();
+        }
+        Object menu = row.getProperties().get("contextMenu");
+        if (menu instanceof ContextMenu) {
+            javafx.geometry.Bounds bounds = row.localToScreen(row.getBoundsInLocal());
+            ((ContextMenu) menu).show(row, bounds.getMinX(), bounds.getMaxY());
+        }
+    }
+
+    /** Runs a row context-menu action (addAlias, genFrq, delete) on the selected entry. */
+    public boolean runRowAction(String key) {
+        TableView<LyricConfigData> table = currentTable();
+        if (table == null) {
+            return false;
+        }
+        TableRow<LyricConfigData> row = selectedRow(table);
+        if (row == null) {
+            return false;
+        }
+        Object item = row.getProperties().get(key);
+        if (item instanceof MenuItem) {
+            ((MenuItem) item).fire();
+            return true;
+        }
+        return false;
+    }
+
+    /** Runs a whole-table action from the Frq column menu (genMissing, replaceAll). */
+    public boolean runTableAction(String key) {
+        TableView<LyricConfigData> table = currentTable();
+        if (table == null) {
+            return false;
+        }
+        for (TableColumn<LyricConfigData, ?> column : table.getColumns()) {
+            Object item = column.getProperties().get(key);
+            if (item instanceof MenuItem) {
+                ((MenuItem) item).fire();
+                return true;
+            }
+        }
+        return false;
+    }
+
     private TableColumn<LyricConfigData, String> createFrqStatusCol(
             ObservableList<LyricConfigData> lyrics) {
         TableColumn<LyricConfigData, String> col = new TableColumn<>("Frq");
@@ -247,6 +340,8 @@ public class VoicebankEditor implements Localizable {
             regenerateAllFrqItem.setText(localizer.getMessage("voice.regenerateFrqFiles"));
         });
         col.setContextMenu(contextMenu);
+        col.getProperties().put("genMissing", generateAllFrqItem);
+        col.getProperties().put("replaceAll", regenerateAllFrqItem);
         return col;
     }
 

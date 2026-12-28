@@ -352,6 +352,26 @@ public class VoicebankController implements EditorController, Localizable {
         } else if (new KeyCodeCombination(KeyCode.SPACE, SHIFT_DOWN, SHORTCUT_DOWN).match(keyEvent)) {
             configEditor.playSoundWithResampler(0);
             return true;
+        } else if (new KeyCodeCombination(KeyCode.A, javafx.scene.input.KeyCombination.ALT_DOWN)
+                .match(keyEvent)) {
+            runVoicebankCommand("addAlias");
+            return true;
+        } else if (new KeyCodeCombination(KeyCode.G, javafx.scene.input.KeyCombination.ALT_DOWN)
+                .match(keyEvent)) {
+            runVoicebankCommand("genFrq");
+            return true;
+        } else if (new KeyCodeCombination(KeyCode.D, javafx.scene.input.KeyCombination.ALT_DOWN)
+                .match(keyEvent)) {
+            runVoicebankCommand("delete");
+            return true;
+        } else if (new KeyCodeCombination(KeyCode.M, javafx.scene.input.KeyCombination.ALT_DOWN)
+                .match(keyEvent)) {
+            runVoicebankCommand("genMissing");
+            return true;
+        } else if (new KeyCodeCombination(KeyCode.R, javafx.scene.input.KeyCombination.ALT_DOWN)
+                .match(keyEvent)) {
+            runVoicebankCommand("replaceAll");
+            return true;
         } else {
             // No need to override default key behavior.
             return false;
@@ -483,6 +503,67 @@ public class VoicebankController implements EditorController, Localizable {
     @Override
     public void openNoteProperties() {
         // Note properties do not apply to voicebanks.
+    }
+
+    @Override
+    public void toggleFocusedNoteVibrato() {
+        // Not applicable to voicebank tabs.
+    }
+
+    @Override
+    public void openFocusedNoteLyricConfig() {
+        // Not applicable to voicebank tabs.
+    }
+
+    @Override
+    public void clearFocusedNoteCache() {
+        // Not applicable to voicebank tabs.
+    }
+
+    @Override
+    public void clearNoteSelection() {
+        // Not applicable to voicebank tabs.
+    }
+
+    @Override
+    public void runVoicebankCommand(String command) {
+        boolean ok;
+        String done;
+        switch (command) {
+            case "addAlias":
+                ok = voiceEditor.runRowAction("addAlias");
+                done = "Alias added below the selected entry.";
+                break;
+            case "genFrq":
+                ok = voiceEditor.runRowAction("genFrq");
+                done = "Generating the .frq file for the selected entry.";
+                break;
+            case "delete":
+                ok = voiceEditor.runRowAction("delete");
+                done = "Selected entry deleted.";
+                break;
+            case "genMissing":
+                ok = voiceEditor.runTableAction("genMissing");
+                done = "Generating the missing .frq files.";
+                break;
+            case "replaceAll":
+                ok = voiceEditor.runTableAction("replaceAll");
+                done = "Replacing all .frq files.";
+                break;
+            default:
+                return;
+        }
+        if (ok) {
+            if (callback != null) {
+                callback.announce(done);
+            }
+        } else {
+            com.utsusynth.utsu.common.AccessibleDialogs.showMessage(
+                    voicebankImage.getScene() != null
+                            ? voicebankImage.getScene().getWindow() : null,
+                    "Voicebank",
+                    "Nothing to do: select an entry in the list with the arrow keys first.");
+        }
     }
 
     @Override
