@@ -1128,6 +1128,41 @@ public class UtsuController implements Localizable {
     }
 
     @FXML
+    void playNotePitchCommand(ActionEvent event) {
+        if (!tabs.getTabs().isEmpty()) {
+            editors.get(tabs.getSelectionModel().getSelectedItem().getId()).playFocusedNotePitch();
+        }
+    }
+
+    @FXML
+    void voicebankEditConfig(ActionEvent event) {
+        if (!tabs.getTabs().isEmpty()) {
+            editors.get(tabs.getSelectionModel().getSelectedItem().getId()).runVoicebankCommand("editConfig");
+        }
+    }
+
+    @FXML
+    void voicebankToggleFrequency(ActionEvent event) {
+        if (!tabs.getTabs().isEmpty()) {
+            editors.get(tabs.getSelectionModel().getSelectedItem().getId()).runVoicebankCommand("toggleFreq");
+        }
+    }
+
+    @FXML
+    void voicebankToggleWaveform(ActionEvent event) {
+        if (!tabs.getTabs().isEmpty()) {
+            editors.get(tabs.getSelectionModel().getSelectedItem().getId()).runVoicebankCommand("toggleWave");
+        }
+    }
+
+    @FXML
+    void voicebankToggleSpectrogram(ActionEvent event) {
+        if (!tabs.getTabs().isEmpty()) {
+            editors.get(tabs.getSelectionModel().getSelectedItem().getId()).runVoicebankCommand("toggleSpec");
+        }
+    }
+
+    @FXML
     void editNote(ActionEvent event) {
         if (!tabs.getTabs().isEmpty()) {
             editors.get(tabs.getSelectionModel().getSelectedItem().getId()).editNote();

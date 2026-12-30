@@ -352,6 +352,22 @@ public class VoicebankController implements EditorController, Localizable {
         } else if (new KeyCodeCombination(KeyCode.SPACE, SHIFT_DOWN, SHORTCUT_DOWN).match(keyEvent)) {
             configEditor.playSoundWithResampler(0);
             return true;
+        } else if (new KeyCodeCombination(KeyCode.E, javafx.scene.input.KeyCombination.ALT_DOWN)
+                .match(keyEvent)) {
+            runVoicebankCommand("editConfig");
+            return true;
+        } else if (new KeyCodeCombination(KeyCode.Y, javafx.scene.input.KeyCombination.ALT_DOWN)
+                .match(keyEvent)) {
+            runVoicebankCommand("toggleFreq");
+            return true;
+        } else if (new KeyCodeCombination(KeyCode.W, javafx.scene.input.KeyCombination.ALT_DOWN)
+                .match(keyEvent)) {
+            runVoicebankCommand("toggleWave");
+            return true;
+        } else if (new KeyCodeCombination(KeyCode.S, javafx.scene.input.KeyCombination.ALT_DOWN)
+                .match(keyEvent)) {
+            runVoicebankCommand("toggleSpec");
+            return true;
         } else if (new KeyCodeCombination(KeyCode.A, javafx.scene.input.KeyCombination.ALT_DOWN)
                 .match(keyEvent)) {
             runVoicebankCommand("addAlias");
@@ -506,6 +522,29 @@ public class VoicebankController implements EditorController, Localizable {
     }
 
     @Override
+    public void playFocusedNotePitch() {
+        // Not applicable to voicebank tabs.
+    }
+
+    private void editConfigValues() {
+        javafx.stage.Window owner = voicebankImage.getScene() != null
+                ? voicebankImage.getScene().getWindow() : null;
+        if (!configEditor.hasConfig()) {
+            com.utsusynth.utsu.common.AccessibleDialogs.showMessage(owner, "Edit Lyric Config",
+                    "Select an entry in the list with the arrow keys first.");
+            return;
+        }
+        java.util.Optional<double[]> result = com.utsusynth.utsu.common.LyricConfigDialog.show(
+                owner, configEditor.getConfigName(), configEditor.getConfigValues());
+        if (result.isPresent()) {
+            configEditor.applyConfigValues(result.get());
+            if (callback != null) {
+                callback.announce("Lyric config updated.");
+            }
+        }
+    }
+
+    @Override
     public void toggleFocusedNoteVibrato() {
         // Not applicable to voicebank tabs.
     }
@@ -550,6 +589,21 @@ public class VoicebankController implements EditorController, Localizable {
                 ok = voiceEditor.runTableAction("replaceAll");
                 done = "Replacing all .frq files.";
                 break;
+            case "toggleFreq":
+                done = configEditor.toggleFrequency();
+                ok = true;
+                break;
+            case "toggleWave":
+                done = configEditor.toggleWaveform();
+                ok = true;
+                break;
+            case "toggleSpec":
+                done = configEditor.toggleSpectrogram();
+                ok = true;
+                break;
+            case "editConfig":
+                editConfigValues();
+                return;
             default:
                 return;
         }

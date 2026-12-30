@@ -554,6 +554,9 @@ public class SongController implements EditorController, Localizable {
                 songEditor.focusOnNote(positionMs);
             }
             return true;
+        } else if (new KeyCodeCombination(KeyCode.F9).match(keyEvent)) {
+            playFocusedNotePitch();
+            return true;
         } else if (new KeyCodeCombination(KeyCode.F6).match(keyEvent)) {
             toggleFocusedNoteVibrato();
             return true;
@@ -1265,6 +1268,13 @@ public class SongController implements EditorController, Localizable {
     public void clearFocusedNoteCache() {
         callback.announce(songEditor.clearCacheOfFocusedNote()
                 ? "Cache cleared for the focused note." : NO_NOTE_FOCUSED);
+    }
+
+    @Override
+    public void playFocusedNotePitch() {
+        if (!songEditor.playFocusedNotePitch()) {
+            callback.announce(NO_NOTE_FOCUSED);
+        }
     }
 
     @Override

@@ -133,6 +133,9 @@ public interface EditorController {
     /** Song only. Clears the note selection. */
     void clearNoteSelection();
 
+    /** Song only. Plays the pitch of the focused note (what clicking its piano key does). */
+    void playFocusedNotePitch();
+
     /** Voicebank only. Keys: addAlias, genFrq, delete, genMissing, replaceAll. */
     void runVoicebankCommand(String command);
 

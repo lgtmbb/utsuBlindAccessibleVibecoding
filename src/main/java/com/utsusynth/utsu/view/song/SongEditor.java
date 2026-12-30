@@ -466,6 +466,17 @@ public class SongEditor {
         return true;
     }
 
+    /** Plays the focused note's pitch on the piano, like clicking its piano key. */
+    public boolean playFocusedNotePitch() {
+        Optional<int[]> geometry = getFocusedNoteGeometry();
+        if (!geometry.isPresent()) {
+            return false;
+        }
+        audioPlayer.playPianoNote(
+                PitchUtils.rowNumToPitch(geometry.get()[0]), /* volume= */ 1, /* alwaysPlay= */ true);
+        return true;
+    }
+
     public void clearSelection() {
         playbackManager.clearHighlights();
     }

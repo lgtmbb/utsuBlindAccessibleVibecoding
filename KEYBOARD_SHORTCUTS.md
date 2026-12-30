@@ -127,8 +127,13 @@ label). In the song editor the commands act on the note that has the focus (Tab 
 | Voicebank entry list: Delete | Alt+D (same menu) |
 | Frq column header: Generate Missing / Replace all .frq | Alt+M / Alt+R (Voicebank menu) |
 | Voicebank lyric config: Play / with resampler / without modulation | Space / Ctrl+Space / Ctrl+Shift+Space |
+| Piano key click (hear a pitch) | F9 plays the focused note's pitch (Note menu: Play Pitch of Note) |
+| Lyric config: drag the offset / consonant / cutoff / preutterance / overlap bars | Alt+E opens a form with the five values in milliseconds (Voicebank menu), undoable |
+| Lyric config sidebar icons: Play / Frequency / Waveform / Spectrogram | real toggle buttons (Tab to them, Space), or Space for play, Alt+Y / Alt+W / Alt+S |
 | Theme gear menu in Preferences | a real button: Tab to it, Enter |
 
-Menu-only commands (no shortcut, reached through the menu bar): Clear recent files, the Import
 items, Open Plugin, and the Show Lyrics / Aliases / Pitchbends view toggles.
 
+Menu-only commands (no shortcut; Alt or F10, then the arrow keys): Clear recent files, Import USTx /
+VSQx / MIDI, Open Plugin, Extract a Voicebank .zip File, the Show Lyrics / Aliases / Pitchbends view
+toggles, About, About This Build, Debug Log Location.

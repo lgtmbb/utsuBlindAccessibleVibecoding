@@ -61,7 +61,7 @@ public class LyricConfigEditor {
     private GridPane background;
     private LineChart<Number, Number> chart;
     private ImageView spectrogramView;
-    private Label playButton; // May be null.
+    private javafx.scene.control.ToggleButton playButton; // May be null.
 
     // Temporary cache values.
     private boolean changed = false;
@@ -281,6 +281,48 @@ public class LyricConfigEditor {
                 createLabelButton("S", "Show Spectrogram", showSpectrogram));
     }
 
+    public boolean hasConfig() {
+        return configData != null;
+    }
+
+    public String getConfigName() {
+        return configData.getLyric();
+    }
+
+    public double[] getConfigValues() {
+        return configData.getConfigValues();
+    }
+
+    /** Applies numeric values like a bar drag ends: with undo/redo, then refreshes the editor. */
+    public void applyConfigValues(double[] newValues) {
+        final LyricConfigData config = configData;
+        final double[] oldValues = config.getConfigValues();
+        model.recordAction(() -> {
+            config.setConfigValues(newValues);
+            model.refreshEditor(config);
+        }, () -> {
+            config.setConfigValues(oldValues);
+            model.refreshEditor(config);
+        });
+        config.setConfigValues(newValues);
+        model.refreshEditor(config);
+    }
+
+    public String toggleFrequency() {
+        showFrequency.set(!showFrequency.get());
+        return showFrequency.get() ? "Frequency curve shown." : "Frequency curve hidden.";
+    }
+
+    public String toggleWaveform() {
+        showWaveform.set(!showWaveform.get());
+        return showWaveform.get() ? "Waveform shown." : "Waveform hidden.";
+    }
+
+    public String toggleSpectrogram() {
+        showSpectrogram.set(!showSpectrogram.get());
+        return showSpectrogram.get() ? "Spectrogram shown." : "Spectrogram hidden.";
+    }
+
     public void redrawSpectrogram() {
         if (spectrogramView != null && wavData != null) {
             spectrogramView.setImage(spectrogram.createSpectrogram(wavData, HEIGHT));
@@ -481,38 +523,27 @@ public class LyricConfigEditor {
         }
     }
 
-    private Label createLabelButton(String icon, String altText, BooleanProperty toggle) {
-        Label button = new Label(icon);
-        button.setPrefWidth(15);
-        button.setAlignment(Pos.CENTER);
-
-        if (CharMatcher.ascii().matchesAllOf(icon)) {
-            button.setFont(Font.font("verdana", FontWeight.NORMAL, 12));
-        }
+    /**
+     * The sidebar "buttons" used to be plain Labels reacting only to mouse clicks (no focus, no
+     * name besides a tooltip). Real toggle buttons are focusable, operable with the keyboard, and
+     * announce their name and pressed state.
+     */
+    private javafx.scene.control.ToggleButton createLabelButton(
+            String icon, String altText, BooleanProperty toggle) {
+        javafx.scene.control.ToggleButton button = new javafx.scene.control.ToggleButton(icon);
+        button.setAccessibleText(altText);
+        button.setFocusTraversable(true);
         Tooltip.install(button, new Tooltip(altText));
-        button.setOnMouseEntered(event -> {
-            if (CharMatcher.ascii().matchesAllOf(icon)) {
-                button.setFont(Font.font("verdana", FontWeight.EXTRA_BOLD, 12));
-            } else {
-                button.setUnderline(true);
-            }
-        });
-        button.setOnMouseExited(event -> {
-            if (CharMatcher.ascii().matchesAllOf(icon)) {
-                button.setFont(Font.font("verdana", FontWeight.NORMAL, 12));
-            } else {
-                button.setUnderline(false);
-            }
-        });
         button.getStyleClass().add("lyric-config-settings");
+        button.setSelected(toggle.get());
         if (toggle.get()) {
             button.getStyleClass().add("highlighted");
         }
-        button.setOnMouseClicked(event -> {
-            toggle.set(!toggle.get());
-            if (toggle.get() && !button.getStyleClass().contains("highlighted")) {
+        button.selectedProperty().bindBidirectional(toggle);
+        button.selectedProperty().addListener((obs, wasSelected, isSelected) -> {
+            if (isSelected && !button.getStyleClass().contains("highlighted")) {
                 button.getStyleClass().add("highlighted");
-            } else if (!toggle.get()) {
+            } else if (!isSelected) {
                 button.getStyleClass().remove("highlighted");
             }
         });

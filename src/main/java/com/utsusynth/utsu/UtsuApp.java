@@ -190,6 +190,11 @@ public class UtsuApp extends Application {
             if (n instanceof javafx.scene.control.MenuBar) {
                 return true;
             }
+            if (!ctrl && n instanceof javafx.scene.control.ButtonBase
+                    && (keyEvent.getCode() == javafx.scene.input.KeyCode.SPACE
+                    || keyEvent.getCode() == javafx.scene.input.KeyCode.ENTER)) {
+                return true;
+            }
             if (!ctrl && (n instanceof javafx.scene.control.ComboBoxBase
                     || n instanceof javafx.scene.control.ChoiceBox
                     || n instanceof javafx.scene.control.Slider

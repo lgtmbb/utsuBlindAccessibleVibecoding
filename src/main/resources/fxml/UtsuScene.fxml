@@ -95,6 +95,7 @@
                 <MenuItem mnemonicParsing="false" onAction="#openNoteLyricConfig" text="Open Lyric Config of Note (F7)" />
                 <MenuItem mnemonicParsing="false" onAction="#clearNoteCacheCommand" text="Clear Cache of Note (F8)" />
                 <MenuItem mnemonicParsing="false" onAction="#clearNoteSelectionCommand" text="Clear Selection (Ctrl+Shift+A)" />
+                <MenuItem mnemonicParsing="false" onAction="#playNotePitchCommand" text="Play Pitch of Note (F9)" />
               </items>
             </Menu>
             <Menu fx:id="voicebankMenu" mnemonicParsing="false" text="Voicebank">
@@ -107,6 +108,10 @@
                 <MenuItem mnemonicParsing="false" onAction="#voicebankDeleteEntry" text="Delete Selected Entry (Alt+D)" />
                 <MenuItem mnemonicParsing="false" onAction="#voicebankGenerateMissing" text="Generate Missing .frq Files (Alt+M)" />
                 <MenuItem mnemonicParsing="false" onAction="#voicebankReplaceAll" text="Replace All .frq Files (Alt+R)" />
+                <MenuItem mnemonicParsing="false" onAction="#voicebankEditConfig" text="Edit Lyric Config Values... (Alt+E)" />
+                <MenuItem mnemonicParsing="false" onAction="#voicebankToggleFrequency" text="Show or Hide Frequency Curve (Alt+Y)" />
+                <MenuItem mnemonicParsing="false" onAction="#voicebankToggleWaveform" text="Show or Hide Waveform (Alt+W)" />
+                <MenuItem mnemonicParsing="false" onAction="#voicebankToggleSpectrogram" text="Show or Hide Spectrogram (Alt+S)" />
               </items>
             </Menu>
             <Menu fx:id="currentVersionMenu" mnemonicParsing="false" text="Current Version">
