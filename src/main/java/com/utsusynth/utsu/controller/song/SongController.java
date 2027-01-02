@@ -554,6 +554,9 @@ public class SongController implements EditorController, Localizable {
                 songEditor.focusOnNote(positionMs);
             }
             return true;
+        } else if (new KeyCodeCombination(KeyCode.I, ALT_DOWN).match(keyEvent)) {
+            editFocusedNoteVibrato();
+            return true;
         } else if (new KeyCodeCombination(KeyCode.F9).match(keyEvent)) {
             playFocusedNotePitch();
             return true;
@@ -1268,6 +1271,27 @@ public class SongController implements EditorController, Localizable {
     public void clearFocusedNoteCache() {
         callback.announce(songEditor.clearCacheOfFocusedNote()
                 ? "Cache cleared for the focused note." : NO_NOTE_FOCUSED);
+    }
+
+    @Override
+    public void editFocusedNoteVibrato() {
+        javafx.stage.Window owner =
+                anchorCenter.getScene() != null ? anchorCenter.getScene().getWindow() : null;
+        if (!songEditor.getFocusedNoteGeometry().isPresent()) {
+            callback.announce(NO_NOTE_FOCUSED);
+            return;
+        }
+        java.util.Optional<int[]> vibrato = songEditor.getFocusedVibrato();
+        if (!vibrato.isPresent()) {
+            com.utsusynth.utsu.common.AccessibleDialogs.showMessage(owner, "Edit Vibrato",
+                    "Vibrato is off for this note. Press F6 to turn it on first.");
+            return;
+        }
+        java.util.Optional<int[]> result = com.utsusynth.utsu.common.VibratoDialog.show(owner,
+                songEditor.describeFocusedNote().orElse("the focused note"), vibrato.get());
+        if (result.isPresent() && songEditor.setFocusedVibrato(result.get())) {
+            callback.announce("Vibrato updated.");
+        }
     }
 
     @Override

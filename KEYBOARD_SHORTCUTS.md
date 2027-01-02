@@ -114,7 +114,7 @@ label). In the song editor the commands act on the note that has the focus (Tab 
 | --- | --- |
 | Note: Cut / Copy / Delete | Ctrl+X / Ctrl+C / Ctrl+D (Edit menu) |
 | Note: Vibrato (on/off) | F6 (Note menu: Toggle Vibrato) |
-| Note: Vibrato Editor (the on-screen handles) | Vibrato values: Ctrl+Shift+V, "apply to selection" |
+| Note: Vibrato Editor (the on-screen handles) | Alt+I: form with the note's eight vibrato values (Note menu: Edit Vibrato); many notes at once: Ctrl+Shift+V, "apply to selection" |
 | Note: Open Lyric Config | F7 (Note menu) |
 | Note: Note Properties | Ctrl+E (Edit menu) |
 | Note: Clear Cache | F8 (Note menu) |

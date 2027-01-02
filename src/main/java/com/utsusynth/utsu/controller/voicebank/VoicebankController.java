@@ -522,6 +522,11 @@ public class VoicebankController implements EditorController, Localizable {
     }
 
     @Override
+    public void editFocusedNoteVibrato() {
+        // Not applicable to voicebank tabs.
+    }
+
+    @Override
     public void playFocusedNotePitch() {
         // Not applicable to voicebank tabs.
     }

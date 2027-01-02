@@ -1163,6 +1163,13 @@ public class UtsuController implements Localizable {
     }
 
     @FXML
+    void editNoteVibrato(ActionEvent event) {
+        if (!tabs.getTabs().isEmpty()) {
+            editors.get(tabs.getSelectionModel().getSelectedItem().getId()).editFocusedNoteVibrato();
+        }
+    }
+
+    @FXML
     void editNote(ActionEvent event) {
         if (!tabs.getTabs().isEmpty()) {
             editors.get(tabs.getSelectionModel().getSelectedItem().getId()).editNote();

@@ -438,6 +438,31 @@ public class SongEditor {
         return true;
     }
 
+    /** The focused note's vibrato values, empty if no note is focused or vibrato is off. */
+    public Optional<int[]> getFocusedVibrato() {
+        Optional<Integer> pos = getFocusNote();
+        if (!pos.isPresent() || !noteMap.hasNote(pos.get())) {
+            return Optional.empty();
+        }
+        try {
+            return noteMap.getPitchbend(pos.get()).getVibrato();
+        } catch (RuntimeException e) {
+            return Optional.empty();
+        }
+    }
+
+    /** Same path as dragging a vibrato handle: updates the song with undo/redo. */
+    public boolean setFocusedVibrato(int[] newVibrato) {
+        Optional<Integer> pos = getFocusNote();
+        Optional<int[]> old = getFocusedVibrato();
+        if (!pos.isPresent() || !old.isPresent()) {
+            return false;
+        }
+        getPitchbendCallback(pos.get()).modifySongVibrato(old.get().clone(), newVibrato);
+        refreshNotes(pos.get(), pos.get());
+        return true;
+    }
+
     public Optional<Boolean> toggleVibratoOfFocusedNote() {
         Optional<Integer> pos = getFocusNote();
         if (!pos.isPresent() || !noteMap.hasNote(pos.get())) {

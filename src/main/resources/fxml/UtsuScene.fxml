@@ -96,6 +96,7 @@
                 <MenuItem mnemonicParsing="false" onAction="#clearNoteCacheCommand" text="Clear Cache of Note (F8)" />
                 <MenuItem mnemonicParsing="false" onAction="#clearNoteSelectionCommand" text="Clear Selection (Ctrl+Shift+A)" />
                 <MenuItem mnemonicParsing="false" onAction="#playNotePitchCommand" text="Play Pitch of Note (F9)" />
+                <MenuItem mnemonicParsing="false" onAction="#editNoteVibrato" text="Edit Vibrato... (Alt+I)" />
               </items>
             </Menu>
             <Menu fx:id="voicebankMenu" mnemonicParsing="false" text="Voicebank">

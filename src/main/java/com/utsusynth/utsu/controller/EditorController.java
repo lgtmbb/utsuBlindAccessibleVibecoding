@@ -136,6 +136,9 @@ public interface EditorController {
     /** Song only. Plays the pitch of the focused note (what clicking its piano key does). */
     void playFocusedNotePitch();
 
+    /** Song only. Opens a form for the focused note's vibrato values. */
+    void editFocusedNoteVibrato();
+
     /** Voicebank only. Keys: addAlias, genFrq, delete, genMissing, replaceAll. */
     void runVoicebankCommand(String command);
 
